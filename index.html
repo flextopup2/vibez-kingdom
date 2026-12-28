@@ -8,32 +8,27 @@
 h1,h2{color:#f5c542;text-align:center}
 input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #f5c542;background:#111;color:#fff}
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;background:#f5c542;font-weight:bold;cursor:pointer}
-.google{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0;cursor:pointer}
+.google{background:#fff}.whiteBtn{background:#fff}
+.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0;cursor:pointer}
 .circle{width:70px;height:70px;margin:auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:29px}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px;z-index:30}
-.nav span{text-align:center;font-size:12px;cursor:pointer}.plus{background:#f5c542;color:#000;border-radius:12px;padding:3px 18px;font-size:20px!important;font-weight:bold}
+.nav span{text-align:center;font-size:12px;cursor:pointer}
+.plus{background:#f5c542;color:#000;border-radius:12px;padding:3px 18px;font-size:20px!important;font-weight:bold}
 .hidden{display:none}
-
-/* HOME FEED */
 #home{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:10}
 .feedTabs{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:28px;padding:18px;background:linear-gradient(#000a,transparent);font-weight:bold}
 .feedTabs span{cursor:pointer;opacity:.65}.feedTabs .active{opacity:1;color:#f5c542;border-bottom:3px solid #f5c542;padding-bottom:5px}
 .feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory}
 .post{height:100%;scroll-snap-align:start;position:relative;background:linear-gradient(160deg,#3a2a00,#111 60%);display:flex;align-items:center;justify-content:center}
-.post video,.post img{width:100%;height:100%;object-fit:cover}
 .postInfo{position:absolute;left:14px;bottom:88px;right:85px;z-index:4;text-shadow:0 1px 5px #000}
 .postInfo button{width:auto;padding:7px 16px;margin-left:8px}
+.postInfo b{cursor:pointer}
 .actions{position:absolute;right:12px;bottom:95px;z-index:4;display:flex;flex-direction:column;gap:17px;text-align:center;font-size:12px}
-.actions div{font-size:31px;cursor:pointer;text-shadow:0 1px 5px #000}
-.bigIcon{font-size:95px;opacity:.9}
-
-/* PLUS / UPLOAD */
+.actions div{font-size:31px;cursor:pointer}.bigIcon{font-size:95px}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
 .choice div{background:#151515;border:1px solid #f5c542;border-radius:20px;padding:28px 10px;text-align:center;cursor:pointer}
 .choice b{font-size:48px;display:block;margin-bottom:10px}
 #preview{width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:none;margin-top:14px}
-
-/* FULL SCREEN LIVE */
 #golive{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:20}
 #camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
 .liveTop{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;background:linear-gradient(#000a,transparent);z-index:3}
@@ -42,14 +37,21 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 .sideBtns div{width:52px;height:52px;border-radius:50%;background:#0009;border:1px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
 .liveBottom{position:absolute;left:0;right:0;bottom:72px;padding:14px;background:linear-gradient(transparent,#000d);z-index:3}
 .liveBottom input{background:#0009}
-
-/* PROFILE */
 .stats{display:flex;justify-content:space-around;text-align:center;margin:18px 0}
 .stats b{font-size:19px;display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
-.grid div{aspect-ratio:3/4;background:linear-gradient(#3a2a00,#181818);display:flex;align-items:center;justify-content:center;font-size:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}
+.grid div{aspect-ratio:3/4;background:linear-gradient(#3a2a00,#181818);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+.grid img,.grid video{width:100%;height:100%;object-fit:cover}
 .notif{display:flex;gap:12px;align-items:center}
 .notif .circle{width:50px;height:50px;font-size:22px;margin:0;flex-shrink:0}
+.profileTop{display:flex;justify-content:space-between;align-items:center}
+.iconBtn{font-size:27px;cursor:pointer;background:none;color:#fff;width:auto;padding:5px;margin:0}
+.back{font-size:24px;cursor:pointer}
+.twoBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{background:#222;padding:11px 13px;border-radius:16px;margin:8px 0;width:fit-content;max-width:82%}
+.me{background:#f5c542;color:#000;margin-left:auto}
+.chatBox{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:10px 14px;background:#000;display:flex;gap:8px}
+.chatBox input{margin:0}.chatBox button{width:85px;margin:0}
 </style></head><body>
 
 <div class="app">
@@ -78,59 +80,107 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 
 <section id="notifications" class="hidden">
 <h2>🔔 Notifications</h2>
-<div class="card notif"><div class="circle">👸</div><p><b>Queen</b> followed you<br><small>2 mins ago</small></p></div>
-<div class="card notif"><div class="circle">👑</div><p><b>King</b> liked your video ❤️<br><small>10 mins ago</small></p></div>
+<div class="card notif" onclick="openProfile('queen','👸','12.4k','320','98k')">
+<div class="circle">👸</div><p><b>Queen</b> followed you<br><small>2 mins ago</small></p></div>
+<div class="card notif" onclick="openProfile('king','👑','45k','180','520k')">
+<div class="circle">👑</div><p><b>King</b> liked your video ❤️<br><small>10 mins ago</small></p></div>
 <div class="card notif"><div class="circle">🎤</div><p><b>Singer</b> sent you 🌹 Rose gift<br><small>1 hour ago</small></p></div>
-<div class="card notif"><div class="circle">💬</div><p><b>Queen</b> commented: Nice vibez 🔥<br><small>2 hours ago</small></p></div>
 </section>
 
 <section id="profile" class="hidden">
-<div class="circle" style="width:95px;height:95px;font-size:45px">👑</div>
-<h2 id="profileName">@yourusername</h2>
+<div class="profileTop"><span style="width:35px"></span><b id="profileName">@yourusername</b>
+<button class="iconBtn" onclick="show('settings')">⚙️</button></div>
+<div class="circle" style="width:95px;height:95px;font-size:45px;margin-top:12px">👑</div>
+<div class="stats"><div><b>0</b>Following</div><div><b>0</b>Followers</div><div><b>0</b>Likes</div></div>
+<div class="grid" id="myPosts"></div>
+<p id="emptyPosts" style="text-align:center;color:#aaa;margin-top:35px">No videos yet.<br>Press ➕ post your first video.</p>
+</section>
+
+<!-- OTHER PERSON PROFILE -->
+<section id="userProfile" class="hidden">
+<div class="profileTop">
+<span class="back" onclick="show('home')">←</span>
+<b id="otherName">@queen</b>
+<span style="font-size:24px">⋯</span>
+</div>
+<div class="circle" id="otherAvatar" style="width:95px;height:95px;font-size:45px;margin-top:12px">👸</div>
 <div class="stats">
-<div><b>0</b>Following</div>
-<div><b>0</b>Followers</div>
-<div><b>0</b>Likes</div>
+<div><b id="otherFollowing">320</b>Following</div>
+<div><b id="otherFollowers">12.4k</b>Followers</div>
+<div><b id="otherLikes">98k</b>Likes</div>
 </div>
-<button onclick="show('create')">➕ Post Video</button>
-<div class="card">🪙 Coins: <b>1,000</b> &nbsp; 💰 Earnings: <b>₦0</b></div>
-<h3>🎬 My Posts</h3>
-<div class="grid" id="myPosts">
-<div>🎬</div><div>📸</div><div>🔴</div>
+<div class="twoBtns">
+<button id="followBtn" onclick="follow(this)">Follow</button>
+<button class="whiteBtn" onclick="openChat()">💬 Message</button>
 </div>
-<h3 style="margin-top:25px">⚙️ Settings</h3>
-<div class="card">✏️ Edit Profile</div>
+<button onclick="alert('Gift sent 🌹')">🎁 Send Gift</button>
+<div class="grid">
+<div>🎬</div><div>📸</div><div>🎤</div>
+<div>😂</div><div>💃</div><div>🔴</div>
+</div>
+</section>
+
+<!-- CHAT ROOM -->
+<section id="chatroom" class="hidden">
+<div class="profileTop">
+<span class="back" onclick="show('userProfile')">←</span>
+<b id="chatName">@queen</b>
+<span id="chatAvatar" style="font-size:26px">👸</span>
+</div>
+<div id="messages" style="margin-top:22px;padding-bottom:75px">
+<p class="msg">Hello 👋</p>
+<p class="msg">Welcome to Vibez Kingdom 👑</p>
+</div>
+<div class="chatBox">
+<input id="message" placeholder="Message...">
+<button onclick="sendMessage()">Send</button>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="profileTop"><span class="back" onclick="show('profile')">←</span>
+<h2 style="margin:0">Settings</h2><span style="width:30px"></span></div>
+<div class="card" style="margin-top:22px">✏️ Edit Profile</div>
+<div class="card">👤 Account</div>
 <div class="card">🔒 Privacy</div>
-<div class="card">🪙 Buy Coins</div>
-<div class="card">💰 Withdraw Earnings</div>
+<div class="card">🔔 Notifications</div>
+<div class="card">🪙 My Coins: <b>1,000</b></div>
+<div class="card">💰 Earnings: <b>₦0</b></div>
+<div class="card">🏦 Withdraw Earnings</div>
+<div class="card">🎁 Gift History</div>
+<div class="card">❓ Help & Support</div>
 <div class="card" onclick="show('login')">🚪 Logout</div>
 </section>
 </div>
 
-<!-- HOME -->
 <section id="home" class="hidden">
 <div class="feedTabs">
 <span id="tabFollowing" onclick="feedTab('following')">Following</span>
 <span id="tabForYou" class="active" onclick="feedTab('foryou')">For You</span>
 <span onclick="alert('Search dey come 🔍')">🔍</span>
 </div>
-<div class="feed" id="feed">
-<div class="post">
-<div class="bigIcon">🎬</div>
-<div class="postInfo"><b>@queen</b><button onclick="follow(this)">Follow</button>
+<div class="feed">
+<div class="post"><div class="bigIcon">🎬</div>
+<div class="postInfo">
+<b onclick="openProfile('queen','👸','12.4k','320','98k')">@queen</b>
+<button onclick="follow(this)">Follow</button>
 <p>Welcome to Vibez Kingdom 👑🔥 #vibezkingdom</p><small>🎵 Original sound</small></div>
 <div class="actions">
+<div onclick="openProfile('queen','👸','12.4k','320','98k')">👸</div>
 <div onclick="like(this)">🤍<br><small>1.2k</small></div>
 <div onclick="alert('Comments dey come 💬')">💬<br><small>84</small></div>
 <div onclick="alert('Gift sent 🌹')">🎁<br><small>Gift</small></div>
-<div onclick="alert('Share link copied 🔗')">↗️<br><small>Share</small></div>
+<div>↗️<br><small>Share</small></div>
 </div></div>
 
 <div class="post" style="background:linear-gradient(160deg,#201500,#000)">
 <div class="bigIcon">🔴</div>
-<div class="postInfo"><b>@king</b><button onclick="follow(this)">Follow</button>
+<div class="postInfo">
+<b onclick="openProfile('king','👑','45k','180','520k')">@king</b>
+<button onclick="follow(this)">Follow</button>
 <p>I dey LIVE now, enter make we gist 👑</p><small>🔴 Live now • 1.2k watching</small></div>
 <div class="actions">
+<div onclick="openProfile('king','👑','45k','180','520k')">👑</div>
 <div onclick="like(this)">🤍<br><small>856</small></div>
 <div>💬<br><small>120</small></div>
 <div onclick="alert('Gift sent 👑 Crown')">🎁<br><small>Gift</small></div>
@@ -139,7 +189,6 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 </div>
 </section>
 
-<!-- GO LIVE -->
 <section id="golive" class="hidden">
 <video id="camera" autoplay playsinline muted></video>
 <div class="liveTop"><b>👑 @yourusername</b><span class="badge" id="liveBadge" style="display:none">🔴 LIVE</span></div>
@@ -163,18 +212,36 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 </nav>
 
 <script>
-let stream=null,facing='user',muted=false;
+let stream=null,facing='user',muted=false,selectedFile=null,currentUser='queen',currentAvatar='👸';
 function show(id){
-['login','home','create','golive','notifications','profile'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+['login','home','create','golive','notifications','profile','settings','userProfile','chatroom']
+.forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
 bottomNav.style.display=id=='login'?'none':'flex';
 window.scrollTo(0,0);
 if(id=='golive'&&!stream)startCamera();
 }
-function login(){
-let u=username.value.trim();
-if(u)profileName.innerText='@'+u;
-show('home');
+function login(){let u=username.value.trim();if(u)profileName.innerText='@'+u;show('home');}
+function openProfile(name,avatar,followers,following,likes){
+currentUser=name;currentAvatar=avatar;
+otherName.innerText='@'+name;
+otherAvatar.innerText=avatar;
+otherFollowers.innerText=followers;
+otherFollowing.innerText=following;
+otherLikes.innerText=likes;
+followBtn.innerText='Follow';
+show('userProfile');
+}
+function openChat(){
+chatName.innerText='@'+currentUser;
+chatAvatar.innerText=currentAvatar;
+show('chatroom');
+}
+function sendMessage(){
+let v=message.value.trim();if(!v)return;
+messages.innerHTML+='<p class="msg me">'+v+'</p>';
+message.value='';
+setTimeout(()=>{messages.innerHTML+='<p class="msg">I don see your message 👑</p>';},700);
 }
 function feedTab(t){
 tabForYou.classList.toggle('active',t=='foryou');
@@ -184,14 +251,19 @@ if(t=='following')alert('Na videos from people you follow go show here');
 function like(el){el.innerHTML=el.innerHTML.includes('❤️')?'🤍<br><small>1.2k</small>':'❤️<br><small>1.2k</small>';}
 function follow(btn){btn.innerText=btn.innerText=='Follow'?'Following':'Follow';}
 function previewFile(e){
-let f=e.target.files[0];if(!f)return;
-let url=URL.createObjectURL(f);
-if(f.type.startsWith('video')){preview.src=url;preview.style.display='block';previewImg.style.display='none';}
+selectedFile=e.target.files[0];if(!selectedFile)return;
+let url=URL.createObjectURL(selectedFile);
+if(selectedFile.type.startsWith('video')){preview.src=url;preview.style.display='block';previewImg.style.display='none';}
 else{previewImg.src=url;previewImg.style.display='block';preview.style.display='none';}
 }
 function postNow(){
-alert('Post don ready 🎉 Database connection go save am for everybody next.');
-show('profile');
+if(!selectedFile){alert('Select photo or video first');return;}
+let url=URL.createObjectURL(selectedFile);
+let div=document.createElement('div');
+div.innerHTML=selectedFile.type.startsWith('video')
+?'<video src="'+url+'" muted playsinline></video>':'<img src="'+url+'">';
+myPosts.prepend(div);emptyPosts.style.display='none';
+alert('Posted 🎉 E don enter your profile.');show('profile');
 }
 async function startCamera(){
 try{
