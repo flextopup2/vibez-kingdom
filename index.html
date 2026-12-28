@@ -1,73 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vibez Kingdom</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#000;color:#fff}
-.app{max-width:430px;margin:auto;min-height:100vh;padding:22px 18px 90px;background:radial-gradient(circle at top,#3a2a00,#000 55%)}
-.crown{font-size:54px;text-align:center}
-h1{text-align:center;color:#f5c542;margin:5px 0}
-.tag{text-align:center;color:#ddd;margin-bottom:25px}
-input{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:1px solid #f5c542;background:#111;color:#fff}
-button{width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;background:#f5c542;color:#000;font-weight:bold;font-size:16px}
-.google{background:#fff}
-.liveRow{display:flex;gap:12px;overflow:auto}
-.live{min-width:82px;text-align:center}
-.live div{width:72px;height:72px;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:30px}
-.card{background:#151515;border:1px solid #333;border-radius:18px;padding:16px;margin:14px 0}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:12px 5px}
-.nav span{text-align:center;font-size:12px}
-.go{color:#f5c542;font-weight:bold}
-.hidden{display:none}
-</style>
-</head>
-<body>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff}
+.app{max-width:430px;margin:auto;min-height:100vh;padding:20px 16px 90px;background:radial-gradient(circle at top,#3a2a00,#000 55%)}
+h1,h2{color:#f5c542;text-align:center}input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #f5c542;background:#111;color:#fff}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;background:#f5c542;font-weight:bold}
+.google{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0}
+.row{display:flex;gap:11px;overflow:auto}.live{min-width:80px;text-align:center;cursor:pointer}
+.circle{width:70px;height:70px;margin:auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:29px}
+.video{height:430px;border-radius:20px;background:linear-gradient(#554400,#111);display:flex;align-items:center;justify-content:center;font-size:90px;position:relative}
+.badge{position:absolute;top:14px;left:14px;background:red;color:#fff;font-size:14px;padding:6px 10px;border-radius:20px}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.gifts button{background:#222;color:#fff;border:1px solid #f5c542}
+.msg{background:#222;padding:10px;border-radius:13px;margin:7px 0}.me{background:#f5c542;color:#000;text-align:right}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px}
+.nav span{text-align:center;font-size:12px;cursor:pointer}.gold{color:#f5c542;font-weight:bold}.hidden{display:none}
+</style></head><body>
 <div class="app">
+
 <section id="login">
-<div class="crown">👑</div>
-<h1>Vibez Kingdom</h1>
-<p class="tag">Go Live. Chat. Get Gifted.</p>
-<button class="google" onclick="enter()">Continue with Google</button>
-<input id="username" placeholder="Username">
-<label>Date of Birth</label>
-<input id="dob" type="date">
+<div style="font-size:55px;text-align:center">👑</div><h1>Vibez Kingdom</h1>
+<p style="text-align:center">Go Live. Chat. Get Gifted.</p>
+<button class="google" onclick="show('home')">Continue with Google</button>
+<input placeholder="Username"><label>Date of Birth</label><input type="date">
 <input type="password" placeholder="Password">
-<button onclick="enter()">Create Account / Login</button>
+<button onclick="show('home')">Create Account / Login</button>
 </section>
 
 <section id="home" class="hidden">
-<h1>👑 Vibez Kingdom</h1>
-<h3>🔴 Live Now</h3>
-<div class="liveRow">
-<div class="live"><div>👑</div>King<br><small>1.2k</small></div>
-<div class="live"><div>👸</div>Queen<br><small>856</small></div>
-<div class="live"><div>🎤</div>Singer<br><small>2.1k</small></div>
-<div class="live"><div>😂</div>Comedy<br><small>540</small></div>
+<h1>👑 Vibez Kingdom</h1><h3>🔴 Live Now</h3>
+<div class="row">
+<div class="live" onclick="show('live')"><div class="circle">👑</div>King<br>1.2k</div>
+<div class="live" onclick="show('live')"><div class="circle">👸</div>Queen<br>856</div>
+<div class="live" onclick="show('live')"><div class="circle">🎤</div>Singer<br>2.1k</div>
+<div class="live" onclick="show('live')"><div class="circle">😂</div>Comedy<br>540</div>
 </div>
-<div class="card"><h3>🎬 Short Videos</h3><p>Videos go show here.</p><button>❤️ Like</button></div>
-<div class="card"><h3>🎁 Gift Shop</h3><p>🌹 Rose - 10 coins<br>👑 Crown - 500 coins<br>🦁 Lion - 5,000 coins<br>🏰 Castle - 20,000 coins</p></div>
+<div class="card"><h3>🎬 Short Videos</h3><p>Upload video feature dey come.</p><button onclick="this.innerText='❤️ Liked'">❤️ Like</button></div>
+</section>
+
+<section id="live" class="hidden">
+<h2>🔴 King is Live</h2>
+<div class="video">👑<span class="badge">LIVE • 1.2k watching</span></div>
+<div id="comments"><p class="msg">Queen: Hello King 👋</p><p class="msg">Singer: Nice vibez 🔥</p></div>
+<input id="comment" placeholder="Write comment...">
+<button onclick="sendComment()">Send Comment</button>
+<h3>🎁 Send Gift</h3>
+<div class="gifts">
+<button onclick="gift('🌹 Rose')">🌹 Rose<br>10 coins</button>
+<button onclick="gift('👑 Crown')">👑 Crown<br>500 coins</button>
+<button onclick="gift('🦁 Lion')">🦁 Lion<br>5,000 coins</button>
+<button onclick="gift('🏰 Castle')">🏰 Castle<br>20,000 coins</button>
+</div></section>
+
+<section id="golive" class="hidden">
+<h2>➕ Go Live</h2><div class="video">📷</div>
+<input placeholder="Live title, example: Gist with me">
+<button onclick="alert('Camera live go connect with Agora next')">🔴 Start Live</button>
+<p>Only 18+ fit go live and receive gifts.</p>
+</section>
+
+<section id="chat" class="hidden">
+<h2>💬 Chat</h2>
+<div class="card" onclick="show('chatroom')">👸 <b>Queen</b><br><small>Hello, you dey live today?</small></div>
+<div class="card" onclick="show('chatroom')">🎤 <b>Singer</b><br><small>Send me gift abeg 😅</small></div>
+</section>
+
+<section id="chatroom" class="hidden">
+<h2>👸 Queen</h2>
+<div id="messages"><p class="msg">Hello 👋</p><p class="msg me">Hi Queen 👑</p></div>
+<input id="message" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+</section>
+
+<section id="profile" class="hidden">
+<div class="circle" style="width:95px;height:95px;font-size:45px">👑</div>
+<h2>@yourusername</h2>
+<div class="card">👥 Followers: <b>0</b><br>🪙 Coins: <b id="coins">1000</b><br>💰 Earnings: <b>₦0</b></div>
+<button>Buy Coins</button><button>Withdraw Earnings</button>
 </section>
 </div>
 
 <nav class="nav">
-<span>🏠<br>Home</span><span>🔴<br>Live</span>
-<span class="go">➕<br>Go Live</span>
-<span>💬<br>Chat</span><span>👤<br>Profile</span>
+<span onclick="show('home')">🏠<br>Home</span>
+<span onclick="show('live')">🔴<br>Live</span>
+<span class="gold" onclick="show('golive')">➕<br>Go Live</span>
+<span onclick="show('chat')">💬<br>Chat</span>
+<span onclick="show('profile')">👤<br>Profile</span>
 </nav>
 
 <script>
-function enter(){
-let dob=document.getElementById('dob').value;
-if(dob){
-let age=(Date.now()-new Date(dob))/(365.25*24*60*60*1000);
-if(age<18){alert('You must be 18+ to go live and receive gifts.');}
+function show(id){
+['login','home','live','golive','chat','chatroom','profile'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);
 }
-document.getElementById('login').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
+function sendComment(){
+let v=document.getElementById('comment').value;if(!v)return;
+document.getElementById('comments').innerHTML+='<p class="msg">You: '+v+'</p>';
+document.getElementById('comment').value='';
 }
-</script>
-</body>
-</html>
+function gift(g){
+document.getElementById('comments').innerHTML+='<p class="msg">🎁 You sent '+g+'</p>';
+alert('You sent '+g);
+}
+function sendMessage(){
+let v=document.getElementById('message').value;if(!v)return;
+document.getElementById('messages').innerHTML+='<p class="msg me">'+v+'</p>';
+document.getElementById('message').value='';
+}
+</script></body></html>
