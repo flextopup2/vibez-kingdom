@@ -10,8 +10,9 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 .google{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0}
 .row{display:flex;gap:11px;overflow:auto}.live{min-width:80px;text-align:center;cursor:pointer}
 .circle{width:70px;height:70px;margin:auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:29px}
-.video{height:430px;border-radius:20px;background:linear-gradient(#554400,#111);display:flex;align-items:center;justify-content:center;font-size:90px;position:relative}
-.badge{position:absolute;top:14px;left:14px;background:red;color:#fff;font-size:14px;padding:6px 10px;border-radius:20px}
+.video{height:430px;border-radius:20px;background:linear-gradient(#554400,#111);display:flex;align-items:center;justify-content:center;font-size:90px;position:relative;overflow:hidden}
+.video video{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;background:red;color:#fff;font-size:14px;padding:6px 10px;border-radius:20px;z-index:2}
 .gifts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.gifts button{background:#222;color:#fff;border:1px solid #f5c542}
 .msg{background:#222;padding:10px;border-radius:13px;margin:7px 0}.me{background:#f5c542;color:#000;text-align:right}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px}
@@ -54,9 +55,14 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 </div></section>
 
 <section id="golive" class="hidden">
-<h2>➕ Go Live</h2><div class="video">📷</div>
-<input placeholder="Live title, example: Gist with me">
-<button onclick="alert('Camera live go connect with Agora next')">🔴 Start Live</button>
+<h2>➕ Go Live</h2>
+<div class="video">
+<span class="badge" id="liveBadge" style="display:none">🔴 LIVE</span>
+<video id="camera" autoplay playsinline muted></video>
+</div>
+<input id="liveTitle" placeholder="Live title, example: Gist with me">
+<button onclick="startCamera()">🔴 Start Live</button>
+<button onclick="stopCamera()" style="background:#fff">⏹ End Live</button>
 <p>Only 18+ fit go live and receive gifts.</p>
 </section>
 
@@ -76,7 +82,7 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 <section id="profile" class="hidden">
 <div class="circle" style="width:95px;height:95px;font-size:45px">👑</div>
 <h2>@yourusername</h2>
-<div class="card">👥 Followers: <b>0</b><br>🪙 Coins: <b id="coins">1000</b><br>💰 Earnings: <b>₦0</b></div>
+<div class="card">👥 Followers: <b>0</b><br>🪙 Coins: <b>1000</b><br>💰 Earnings: <b>₦0</b></div>
 <button>Buy Coins</button><button>Withdraw Earnings</button>
 </section>
 </div>
@@ -90,6 +96,7 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 </nav>
 
 <script>
+let stream=null;
 function show(id){
 ['login','home','live','golive','chat','chatroom','profile'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);
@@ -107,5 +114,19 @@ function sendMessage(){
 let v=document.getElementById('message').value;if(!v)return;
 document.getElementById('messages').innerHTML+='<p class="msg me">'+v+'</p>';
 document.getElementById('message').value='';
+}
+async function startCamera(){
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
+document.getElementById('camera').srcObject=stream;
+document.getElementById('liveBadge').style.display='block';
+alert('You are LIVE preview 🔴');
+}catch(e){alert('Allow camera and microphone permission');}
+}
+function stopCamera(){
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+document.getElementById('camera').srcObject=null;
+document.getElementById('liveBadge').style.display='none';
+alert('Live ended');
 }
 </script></body></html>
