@@ -11,7 +11,7 @@ input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;background:#f5c542;font-weight:bold;cursor:pointer}
 .white{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0;cursor:pointer}
 .circle{width:95px;height:95px;margin:12px auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:45px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px;z-index:40}
+.nav{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;justify-content:space-around;padding:11px 3px;z-index:40}
 .nav span{text-align:center;font-size:12px;cursor:pointer}
 .plus{background:#f5c542;color:#000;border-radius:12px;padding:3px 18px;font-size:20px!important;font-weight:bold}
 .hidden{display:none}
@@ -48,11 +48,14 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 <section id="login">
 <div style="font-size:55px;text-align:center;margin-top:30px">👑</div><h1>Vibez Kingdom</h1>
 <p style="text-align:center">Go Live. Chat. Get Gifted.</p>
+<button class="white" onclick="alert('Google login setup dey next')">Continue with Google</button>
+<input id="gmail" type="email" placeholder="Gmail">
 <input id="username" placeholder="Username (no space)">
 <label>Date of Birth</label><input id="dob" type="date">
 <input id="password" type="password" placeholder="Password">
-<button onclick="signUp()">Create Account</button>
+<button onclick="signUp()">Create New Account</button>
 <button class="white" onclick="signIn()">Login</button>
+<p style="text-align:center;color:#aaa">Login: write your Gmail OR username, plus password</p>
 <p id="authMsg" style="text-align:center;color:#f5c542"></p>
 </section>
 
@@ -138,22 +141,25 @@ const db=supabase.createClient(
 let me=null,myProfile=null,other=null,selectedFile=null,stream=null;
 const $=id=>document.getElementById(id);
 function show(id){
+if(!me&&id!='login')id='login';
 ['login','home','create','golive','notifications','profile','settings','userProfile','chatroom']
 .forEach(x=>$(x).classList.add('hidden'));
 $(id).classList.remove('hidden');
-$('bottomNav').style.display=id=='login'?'none':'flex';
+$('bottomNav').style.display=(!me||id=='login')?'none':'flex';
 window.scrollTo(0,0);
 if(id=='golive')startCamera();
 }
 function cleanName(){return $('username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');}
 async function signUp(){
 let u=cleanName(),p=$('password').value;
+let gmail=$('gmail').value.trim().toLowerCase();
+if(!gmail.includes('@')){$('authMsg').innerText='Write correct Gmail';return;}
 if(!u||p.length<6){$('authMsg').innerText='Username + password 6+ characters';return;}
 if(!$('dob').value){$('authMsg').innerText='Select date of birth';return;}
 let age=(Date.now()-new Date($('dob').value))/31557600000;
 if(age<13){$('authMsg').innerText='You must be 13+';return;}
 $('authMsg').innerText='Creating account...';
-let {data,error}=await db.auth.signUp({email:u+'@vibezkingdom.app',password:p});
+let {data,error}=await db.auth.signUp({email:gmail,password:p});
 if(error){$('authMsg').innerText=error.message;return;}
 me=data.user;
 let {error:e2}=await db.from('profiles').insert({id:me.id,username:u,date_of_birth:$('dob').value});
@@ -162,13 +168,16 @@ await enterApp();
 }
 async function signIn(){
 let u=cleanName();
+let gmail=$('gmail').value.trim().toLowerCase();
+let loginEmail=gmail.includes('@')?gmail:u+'@vibezkingdom.app';
 $('authMsg').innerText='Logging in...';
-let {data,error}=await db.auth.signInWithPassword({email:u+'@vibezkingdom.app',password:$('password').value});
-if(error){$('authMsg').innerText='Wrong username or password';return;}
+let {data,error}=await db.auth.signInWithPassword({email:loginEmail,password:$('password').value});
+if(error){$('authMsg').innerText='Wrong Gmail/username or password';return;}
 me=data.user;await enterApp();
 }
 async function enterApp(){
-let {data}=await db.from('profiles').select('*').eq('id',me.id).single();
+let {data,error}=await db.from('profiles').select('*').eq('id',me.id).single();
+if(error||!data){$('authMsg').innerText='Profile not found. Contact admin.';show('login');return;}
 myProfile=data;$('profileName').innerText='@'+data.username;
 $('coinBalance').innerText=data.coins;
 show('home');loadFeed();
@@ -189,13 +198,13 @@ div.innerHTML=(post.media_type=='video'
 +'<div class="postInfo"><b onclick="openProfile(\''+post.username+'\')">@'+post.username+'</b>'
 +'<p>'+(post.caption||'')+'</p><small>🎵 Vibez Kingdom</small></div>'
 +'<div class="actions"><div onclick="openProfile(\''+post.username+'\')">👑</div>'
-+'<div onclick="likePost(\''+post.id+'\',this)">🤍<br><small>'+(count||0)+'</small></div>'
++'<div onclick="likePost(\''+post.id+'\')">🤍<br><small>'+(count||0)+'</small></div>'
 +'<div onclick="commentPost(\''+post.id+'\')">💬<br><small>Comment</small></div>'
 +'<div onclick="openProfile(\''+post.username+'\')">🎁<br><small>Gift</small></div></div>';
 $('feed').appendChild(div);
 }
 }
-async function likePost(postId,el){
+async function likePost(postId){
 let {error}=await db.from('likes').insert({user_id:me.id,post_id:postId});
 if(error)await db.from('likes').delete().eq('user_id',me.id).eq('post_id',postId);
 loadFeed();
@@ -254,10 +263,8 @@ async function toggleFollow(){
 if($('followBtn').innerText=='Follow'){
 await db.from('follows').insert({follower_id:me.id,following_id:other.id});
 await db.from('notifications').insert({user_id:other.id,username:other.username,text:'@'+myProfile.username+' followed you'});
-$('followBtn').innerText='Following';
 }else{
 await db.from('follows').delete().eq('follower_id',me.id).eq('following_id',other.id);
-$('followBtn').innerText='Follow';
 }
 openProfile(other.username);
 }
