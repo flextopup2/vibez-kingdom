@@ -2,286 +2,298 @@
 <html><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vibez Kingdom</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff}
-.app{max-width:430px;margin:auto;min-height:100vh;padding:20px 16px 85px;background:#000}
+.app{max-width:430px;margin:auto;min-height:100vh;padding:20px 16px 90px}
 h1,h2{color:#f5c542;text-align:center}
 input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #f5c542;background:#111;color:#fff}
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;background:#f5c542;font-weight:bold;cursor:pointer}
-.google{background:#fff}.whiteBtn{background:#fff}
-.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0;cursor:pointer}
-.circle{width:70px;height:70px;margin:auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:29px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px;z-index:30}
+.white{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0;cursor:pointer}
+.circle{width:95px;height:95px;margin:12px auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:45px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px;z-index:40}
 .nav span{text-align:center;font-size:12px;cursor:pointer}
 .plus{background:#f5c542;color:#000;border-radius:12px;padding:3px 18px;font-size:20px!important;font-weight:bold}
 .hidden{display:none}
 #home{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:10}
 .feedTabs{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:28px;padding:18px;background:linear-gradient(#000a,transparent);font-weight:bold}
-.feedTabs span{cursor:pointer;opacity:.65}.feedTabs .active{opacity:1;color:#f5c542;border-bottom:3px solid #f5c542;padding-bottom:5px}
+.feedTabs span{cursor:pointer;opacity:.65}.feedTabs .active{opacity:1;color:#f5c542;border-bottom:3px solid #f5c542}
 .feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory}
-.post{height:100%;scroll-snap-align:start;position:relative;background:linear-gradient(160deg,#3a2a00,#111 60%);display:flex;align-items:center;justify-content:center}
+.post{height:100%;scroll-snap-align:start;position:relative;background:#111}
+.post img,.post video{width:100%;height:100%;object-fit:cover}
 .postInfo{position:absolute;left:14px;bottom:88px;right:85px;z-index:4;text-shadow:0 1px 5px #000}
-.postInfo button{width:auto;padding:7px 16px;margin-left:8px}
-.postInfo b{cursor:pointer}
+.postInfo b{cursor:pointer}.postInfo button{width:auto;padding:7px 16px;margin-left:8px}
 .actions{position:absolute;right:12px;bottom:95px;z-index:4;display:flex;flex-direction:column;gap:17px;text-align:center;font-size:12px}
-.actions div{font-size:31px;cursor:pointer}.bigIcon{font-size:95px}
+.actions div{font-size:31px;cursor:pointer}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
 .choice div{background:#151515;border:1px solid #f5c542;border-radius:20px;padding:28px 10px;text-align:center;cursor:pointer}
-.choice b{font-size:48px;display:block;margin-bottom:10px}
-#preview{width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:none;margin-top:14px}
-#golive{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:20}
-#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
-.liveTop{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;background:linear-gradient(#000a,transparent);z-index:3}
-.badge{background:red;padding:6px 11px;border-radius:20px;font-size:14px}
-.sideBtns{position:absolute;right:14px;top:105px;display:flex;flex-direction:column;gap:14px;z-index:3;text-align:center;font-size:12px}
-.sideBtns div{width:52px;height:52px;border-radius:50%;background:#0009;border:1px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
-.liveBottom{position:absolute;left:0;right:0;bottom:72px;padding:14px;background:linear-gradient(transparent,#000d);z-index:3}
-.liveBottom input{background:#0009}
-.stats{display:flex;justify-content:space-around;text-align:center;margin:18px 0}
-.stats b{font-size:19px;display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}
-.grid div{aspect-ratio:3/4;background:linear-gradient(#3a2a00,#181818);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+.choice b{font-size:48px;display:block}
+#preview,#previewImg{width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:none;margin-top:14px}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:18px 0}.stats b{font-size:19px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.grid div{aspect-ratio:3/4;background:#181818;overflow:hidden}
 .grid img,.grid video{width:100%;height:100%;object-fit:cover}
-.notif{display:flex;gap:12px;align-items:center}
-.notif .circle{width:50px;height:50px;font-size:22px;margin:0;flex-shrink:0}
-.profileTop{display:flex;justify-content:space-between;align-items:center}
-.iconBtn{font-size:27px;cursor:pointer;background:none;color:#fff;width:auto;padding:5px;margin:0}
-.back{font-size:24px;cursor:pointer}
-.twoBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center}.back{font-size:24px;cursor:pointer}
+.iconBtn{font-size:27px;background:none;color:#fff;width:auto;margin:0;padding:5px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{background:#222;padding:11px 13px;border-radius:16px;margin:8px 0;width:fit-content;max-width:82%}
 .me{background:#f5c542;color:#000;margin-left:auto}
-.chatBox{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:10px 14px;background:#000;display:flex;gap:8px}
+.chatBox{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:10px 14px;background:#000;display:flex;gap:8px;z-index:20}
 .chatBox input{margin:0}.chatBox button{width:85px;margin:0}
+#golive{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:20}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.liveBottom{position:absolute;left:0;right:0;bottom:72px;padding:14px;background:linear-gradient(transparent,#000d)}
 </style></head><body>
 
 <div class="app">
 <section id="login">
-<div style="font-size:55px;text-align:center;margin-top:35px">👑</div><h1>Vibez Kingdom</h1>
+<div style="font-size:55px;text-align:center;margin-top:30px">👑</div><h1>Vibez Kingdom</h1>
 <p style="text-align:center">Go Live. Chat. Get Gifted.</p>
-<button class="google" onclick="show('home')">Continue with Google</button>
-<input id="username" placeholder="Username">
+<input id="username" placeholder="Username (no space)">
 <label>Date of Birth</label><input id="dob" type="date">
-<input type="password" placeholder="Password">
-<button onclick="login()">Create Account / Login</button>
+<input id="password" type="password" placeholder="Password">
+<button onclick="signUp()">Create Account</button>
+<button class="white" onclick="signIn()">Login</button>
+<p id="authMsg" style="text-align:center;color:#f5c542"></p>
 </section>
 
-<section id="create" class="hidden">
-<h2>Create</h2>
+<section id="create" class="hidden"><h2>Create</h2>
 <div class="choice">
-<div onclick="document.getElementById('file').click()"><b>🖼️</b>Upload<br>Photo / Video</div>
+<div onclick="file.click()"><b>🖼️</b>Upload<br>Photo / Video</div>
 <div onclick="show('golive')"><b>🔴</b>Go<br>Live</div>
 </div>
 <input type="file" id="file" accept="image/*,video/*" class="hidden" onchange="previewFile(event)">
-<img id="previewImg" style="width:100%;border-radius:18px;margin-top:15px;display:none">
-<video id="preview" controls playsinline></video>
+<img id="previewImg"><video id="preview" controls playsinline></video>
 <input id="caption" placeholder="Write caption...">
-<button onclick="postNow()">Post</button>
+<button id="postBtn" onclick="postNow()">Post</button>
 </section>
 
-<section id="notifications" class="hidden">
-<h2>🔔 Notifications</h2>
-<div class="card notif" onclick="openProfile('queen','👸','12.4k','320','98k')">
-<div class="circle">👸</div><p><b>Queen</b> followed you<br><small>2 mins ago</small></p></div>
-<div class="card notif" onclick="openProfile('king','👑','45k','180','520k')">
-<div class="circle">👑</div><p><b>King</b> liked your video ❤️<br><small>10 mins ago</small></p></div>
-<div class="card notif"><div class="circle">🎤</div><p><b>Singer</b> sent you 🌹 Rose gift<br><small>1 hour ago</small></p></div>
-</section>
+<section id="notifications" class="hidden"><h2>🔔 Notifications</h2><div id="notifList"></div></section>
 
 <section id="profile" class="hidden">
-<div class="profileTop"><span style="width:35px"></span><b id="profileName">@yourusername</b>
+<div class="top"><span style="width:35px"></span><b id="profileName">@you</b>
 <button class="iconBtn" onclick="show('settings')">⚙️</button></div>
-<div class="circle" style="width:95px;height:95px;font-size:45px;margin-top:12px">👑</div>
-<div class="stats"><div><b>0</b>Following</div><div><b>0</b>Followers</div><div><b>0</b>Likes</div></div>
-<div class="grid" id="myPosts"></div>
-<p id="emptyPosts" style="text-align:center;color:#aaa;margin-top:35px">No videos yet.<br>Press ➕ post your first video.</p>
-</section>
-
-<!-- OTHER PERSON PROFILE -->
-<section id="userProfile" class="hidden">
-<div class="profileTop">
-<span class="back" onclick="show('home')">←</span>
-<b id="otherName">@queen</b>
-<span style="font-size:24px">⋯</span>
-</div>
-<div class="circle" id="otherAvatar" style="width:95px;height:95px;font-size:45px;margin-top:12px">👸</div>
+<div class="circle">👑</div>
 <div class="stats">
-<div><b id="otherFollowing">320</b>Following</div>
-<div><b id="otherFollowers">12.4k</b>Followers</div>
-<div><b id="otherLikes">98k</b>Likes</div>
-</div>
-<div class="twoBtns">
-<button id="followBtn" onclick="follow(this)">Follow</button>
-<button class="whiteBtn" onclick="openChat()">💬 Message</button>
-</div>
-<button onclick="alert('Gift sent 🌹')">🎁 Send Gift</button>
-<div class="grid">
-<div>🎬</div><div>📸</div><div>🎤</div>
-<div>😂</div><div>💃</div><div>🔴</div>
-</div>
+<div><b id="myFollowing">0</b>Following</div>
+<div><b id="myFollowers">0</b>Followers</div>
+<div><b id="myLikes">0</b>Likes</div></div>
+<div class="grid" id="myPosts"></div>
+<p id="emptyPosts" style="text-align:center;color:#aaa;margin-top:30px">No videos yet. Press ➕ post.</p>
 </section>
 
-<!-- CHAT ROOM -->
+<section id="userProfile" class="hidden">
+<div class="top"><span class="back" onclick="show('home')">←</span><b id="otherName">@user</b><span>⋯</span></div>
+<div class="circle">👑</div>
+<div class="stats">
+<div><b id="otherFollowing">0</b>Following</div>
+<div><b id="otherFollowers">0</b>Followers</div>
+<div><b id="otherLikes">0</b>Likes</div></div>
+<div class="two">
+<button id="followBtn" onclick="toggleFollow()">Follow</button>
+<button class="white" onclick="openChat()">💬 Message</button></div>
+<button onclick="sendGift()">🎁 Send Rose Gift 🌹 10 coins</button>
+<div class="grid" id="otherPosts"></div>
+</section>
+
 <section id="chatroom" class="hidden">
-<div class="profileTop">
-<span class="back" onclick="show('userProfile')">←</span>
-<b id="chatName">@queen</b>
-<span id="chatAvatar" style="font-size:26px">👸</span>
-</div>
-<div id="messages" style="margin-top:22px;padding-bottom:75px">
-<p class="msg">Hello 👋</p>
-<p class="msg">Welcome to Vibez Kingdom 👑</p>
-</div>
-<div class="chatBox">
-<input id="message" placeholder="Message...">
-<button onclick="sendMessage()">Send</button>
-</div>
+<div class="top"><span class="back" onclick="show('userProfile')">←</span><b id="chatName">@user</b><span>👑</span></div>
+<div id="messages" style="margin-top:20px;padding-bottom:80px"></div>
+<div class="chatBox"><input id="message" placeholder="Message..."><button onclick="sendMessage()">Send</button></div>
 </section>
 
 <section id="settings" class="hidden">
-<div class="profileTop"><span class="back" onclick="show('profile')">←</span>
-<h2 style="margin:0">Settings</h2><span style="width:30px"></span></div>
-<div class="card" style="margin-top:22px">✏️ Edit Profile</div>
-<div class="card">👤 Account</div>
-<div class="card">🔒 Privacy</div>
-<div class="card">🔔 Notifications</div>
-<div class="card">🪙 My Coins: <b>1,000</b></div>
+<div class="top"><span class="back" onclick="show('profile')">←</span><h2>Settings</h2><span style="width:30px"></span></div>
+<div class="card">✏️ Edit Profile</div><div class="card">🔒 Privacy</div>
+<div class="card">🪙 My Coins: <b id="coinBalance">1,000</b></div>
 <div class="card">💰 Earnings: <b>₦0</b></div>
 <div class="card">🏦 Withdraw Earnings</div>
-<div class="card">🎁 Gift History</div>
-<div class="card">❓ Help & Support</div>
-<div class="card" onclick="show('login')">🚪 Logout</div>
+<div class="card" onclick="logout()">🚪 Logout</div>
 </section>
 </div>
 
 <section id="home" class="hidden">
-<div class="feedTabs">
-<span id="tabFollowing" onclick="feedTab('following')">Following</span>
-<span id="tabForYou" class="active" onclick="feedTab('foryou')">For You</span>
-<span onclick="alert('Search dey come 🔍')">🔍</span>
-</div>
-<div class="feed">
-<div class="post"><div class="bigIcon">🎬</div>
-<div class="postInfo">
-<b onclick="openProfile('queen','👸','12.4k','320','98k')">@queen</b>
-<button onclick="follow(this)">Follow</button>
-<p>Welcome to Vibez Kingdom 👑🔥 #vibezkingdom</p><small>🎵 Original sound</small></div>
-<div class="actions">
-<div onclick="openProfile('queen','👸','12.4k','320','98k')">👸</div>
-<div onclick="like(this)">🤍<br><small>1.2k</small></div>
-<div onclick="alert('Comments dey come 💬')">💬<br><small>84</small></div>
-<div onclick="alert('Gift sent 🌹')">🎁<br><small>Gift</small></div>
-<div>↗️<br><small>Share</small></div>
-</div></div>
-
-<div class="post" style="background:linear-gradient(160deg,#201500,#000)">
-<div class="bigIcon">🔴</div>
-<div class="postInfo">
-<b onclick="openProfile('king','👑','45k','180','520k')">@king</b>
-<button onclick="follow(this)">Follow</button>
-<p>I dey LIVE now, enter make we gist 👑</p><small>🔴 Live now • 1.2k watching</small></div>
-<div class="actions">
-<div onclick="openProfile('king','👑','45k','180','520k')">👑</div>
-<div onclick="like(this)">🤍<br><small>856</small></div>
-<div>💬<br><small>120</small></div>
-<div onclick="alert('Gift sent 👑 Crown')">🎁<br><small>Gift</small></div>
-<div>↗️<br><small>Share</small></div>
-</div></div>
-</div>
+<div class="feedTabs"><span>Following</span><span class="active">For You</span><span>🔍</span></div>
+<div class="feed" id="feed"></div>
 </section>
 
 <section id="golive" class="hidden">
 <video id="camera" autoplay playsinline muted></video>
-<div class="liveTop"><b>👑 @yourusername</b><span class="badge" id="liveBadge" style="display:none">🔴 LIVE</span></div>
-<div class="sideBtns">
-<div onclick="flipCamera()">🔄</div><span>Flip</span>
-<div onclick="toggleMute()" id="muteBtn">🎤</div><span>Mute</span>
-<div onclick="alert('Beauty filter dey come ✨')">✨</div><span>Beauty</span>
-</div>
-<div class="liveBottom">
-<input id="liveTitle" placeholder="Live title: Gist with me...">
-<button id="startBtn" onclick="startCamera()">🔴 Start Live</button>
-<button onclick="stopCamera()" style="background:#fff">⏹ End Live</button>
-</div>
+<div class="liveBottom"><input placeholder="Live title...">
+<button onclick="startCamera()">🔴 Start Live</button>
+<button class="white" onclick="stopCamera()">⏹ End Live</button></div>
 </section>
 
 <nav class="nav" id="bottomNav">
-<span onclick="show('home')">🏠<br>Home</span>
+<span onclick="show('home');loadFeed()">🏠<br>Home</span>
 <span class="plus" onclick="show('create')">➕</span>
-<span onclick="show('notifications')">🔔<br>Notifications</span>
-<span onclick="show('profile')">👤<br>Profile</span>
+<span onclick="show('notifications');loadNotifications()">🔔<br>Notifications</span>
+<span onclick="show('profile');loadMyProfile()">👤<br>Profile</span>
 </nav>
 
 <script>
-let stream=null,facing='user',muted=false,selectedFile=null,currentUser='queen',currentAvatar='👸';
+const db=supabase.createClient(
+'https://pkdevbxjhimryluhahhz.supabase.co',
+'sb_publishable_syFjRwzmX5_v2fun9rUEjA_zwXdt-Ek'
+);
+let me=null,myProfile=null,other=null,selectedFile=null,stream=null;
+const $=id=>document.getElementById(id);
 function show(id){
 ['login','home','create','golive','notifications','profile','settings','userProfile','chatroom']
-.forEach(x=>document.getElementById(x).classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-bottomNav.style.display=id=='login'?'none':'flex';
+.forEach(x=>$(x).classList.add('hidden'));
+$(id).classList.remove('hidden');
+$('bottomNav').style.display=id=='login'?'none':'flex';
 window.scrollTo(0,0);
-if(id=='golive'&&!stream)startCamera();
+if(id=='golive')startCamera();
 }
-function login(){let u=username.value.trim();if(u)profileName.innerText='@'+u;show('home');}
-function openProfile(name,avatar,followers,following,likes){
-currentUser=name;currentAvatar=avatar;
-otherName.innerText='@'+name;
-otherAvatar.innerText=avatar;
-otherFollowers.innerText=followers;
-otherFollowing.innerText=following;
-otherLikes.innerText=likes;
-followBtn.innerText='Follow';
-show('userProfile');
+function cleanName(){return $('username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');}
+async function signUp(){
+let u=cleanName(),p=$('password').value;
+if(!u||p.length<6){$('authMsg').innerText='Username + password 6+ characters';return;}
+if(!$('dob').value){$('authMsg').innerText='Select date of birth';return;}
+let age=(Date.now()-new Date($('dob').value))/31557600000;
+if(age<13){$('authMsg').innerText='You must be 13+';return;}
+$('authMsg').innerText='Creating account...';
+let {data,error}=await db.auth.signUp({email:u+'@vibezkingdom.app',password:p});
+if(error){$('authMsg').innerText=error.message;return;}
+me=data.user;
+let {error:e2}=await db.from('profiles').insert({id:me.id,username:u,date_of_birth:$('dob').value});
+if(e2){$('authMsg').innerText=e2.message;return;}
+await enterApp();
 }
-function openChat(){
-chatName.innerText='@'+currentUser;
-chatAvatar.innerText=currentAvatar;
-show('chatroom');
+async function signIn(){
+let u=cleanName();
+$('authMsg').innerText='Logging in...';
+let {data,error}=await db.auth.signInWithPassword({email:u+'@vibezkingdom.app',password:$('password').value});
+if(error){$('authMsg').innerText='Wrong username or password';return;}
+me=data.user;await enterApp();
 }
-function sendMessage(){
-let v=message.value.trim();if(!v)return;
-messages.innerHTML+='<p class="msg me">'+v+'</p>';
-message.value='';
-setTimeout(()=>{messages.innerHTML+='<p class="msg">I don see your message 👑</p>';},700);
+async function enterApp(){
+let {data}=await db.from('profiles').select('*').eq('id',me.id).single();
+myProfile=data;$('profileName').innerText='@'+data.username;
+$('coinBalance').innerText=data.coins;
+show('home');loadFeed();
 }
-function feedTab(t){
-tabForYou.classList.toggle('active',t=='foryou');
-tabFollowing.classList.toggle('active',t=='following');
-if(t=='following')alert('Na videos from people you follow go show here');
+async function logout(){await db.auth.signOut();location.reload();}
+async function loadFeed(){
+let {data:posts}=await db.from('posts').select('*').order('created_at',{ascending:false});
+if(!posts||!posts.length){
+$('feed').innerHTML='<div class="post" style="display:flex;align-items:center;justify-content:center;text-align:center"><div><div style="font-size:80px">👑</div><h2>No videos yet</h2><p>Press ➕ post first video</p></div></div>';return;
 }
-function like(el){el.innerHTML=el.innerHTML.includes('❤️')?'🤍<br><small>1.2k</small>':'❤️<br><small>1.2k</small>';}
-function follow(btn){btn.innerText=btn.innerText=='Follow'?'Following':'Follow';}
+$('feed').innerHTML='';
+for(let post of posts){
+let {count}=await db.from('likes').select('*',{count:'exact',head:true}).eq('post_id',post.id);
+let div=document.createElement('div');div.className='post';
+div.innerHTML=(post.media_type=='video'
+?'<video src="'+post.media_url+'" loop playsinline onclick="this.paused?this.play():this.pause()"></video>'
+:'<img src="'+post.media_url+'">')
++'<div class="postInfo"><b onclick="openProfile(\''+post.username+'\')">@'+post.username+'</b>'
++'<p>'+(post.caption||'')+'</p><small>🎵 Vibez Kingdom</small></div>'
++'<div class="actions"><div onclick="openProfile(\''+post.username+'\')">👑</div>'
++'<div onclick="likePost(\''+post.id+'\',this)">🤍<br><small>'+(count||0)+'</small></div>'
++'<div onclick="commentPost(\''+post.id+'\')">💬<br><small>Comment</small></div>'
++'<div onclick="openProfile(\''+post.username+'\')">🎁<br><small>Gift</small></div></div>';
+$('feed').appendChild(div);
+}
+}
+async function likePost(postId,el){
+let {error}=await db.from('likes').insert({user_id:me.id,post_id:postId});
+if(error)await db.from('likes').delete().eq('user_id',me.id).eq('post_id',postId);
+loadFeed();
+}
+async function commentPost(postId){
+let text=prompt('Write comment');if(!text)return;
+await db.from('comments').insert({user_id:me.id,post_id:postId,username:myProfile.username,text});
+alert('Comment posted 💬');
+}
 function previewFile(e){
 selectedFile=e.target.files[0];if(!selectedFile)return;
 let url=URL.createObjectURL(selectedFile);
-if(selectedFile.type.startsWith('video')){preview.src=url;preview.style.display='block';previewImg.style.display='none';}
-else{previewImg.src=url;previewImg.style.display='block';preview.style.display='none';}
+if(selectedFile.type.startsWith('video')){$('preview').src=url;$('preview').style.display='block';$('previewImg').style.display='none';}
+else{$('previewImg').src=url;$('previewImg').style.display='block';$('preview').style.display='none';}
 }
-function postNow(){
+async function postNow(){
 if(!selectedFile){alert('Select photo or video first');return;}
-let url=URL.createObjectURL(selectedFile);
-let div=document.createElement('div');
-div.innerHTML=selectedFile.type.startsWith('video')
-?'<video src="'+url+'" muted playsinline></video>':'<img src="'+url+'">';
-myPosts.prepend(div);emptyPosts.style.display='none';
-alert('Posted 🎉 E don enter your profile.');show('profile');
+$('postBtn').innerText='Uploading... wait';
+let ext=selectedFile.name.split('.').pop();
+let path=me.id+'/'+Date.now()+'.'+ext;
+let {error}=await db.storage.from('posts').upload(path,selectedFile);
+if(error){alert(error.message);$('postBtn').innerText='Post';return;}
+let url=db.storage.from('posts').getPublicUrl(path).data.publicUrl;
+let type=selectedFile.type.startsWith('video')?'video':'image';
+let {error:e2}=await db.from('posts').insert({
+user_id:me.id,username:myProfile.username,media_url:url,media_type:type,caption:$('caption').value});
+$('postBtn').innerText='Post';
+if(e2){alert(e2.message);return;}
+alert('Posted 🎉 Real post don save.');
+show('profile');loadMyProfile();
+}
+async function loadMyProfile(){
+let {data:posts}=await db.from('posts').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
+$('myPosts').innerHTML='';$('emptyPosts').style.display=posts.length?'none':'block';
+posts.forEach(p=>{$('myPosts').innerHTML+='<div>'+(p.media_type=='video'?'<video src="'+p.media_url+'" muted></video>':'<img src="'+p.media_url+'">')+'</div>';});
+let f1=await db.from('follows').select('*',{count:'exact',head:true}).eq('following_id',me.id);
+let f2=await db.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',me.id);
+$('myFollowers').innerText=f1.count||0;$('myFollowing').innerText=f2.count||0;
+}
+async function openProfile(username){
+if(username==myProfile.username){show('profile');loadMyProfile();return;}
+let {data}=await db.from('profiles').select('*').eq('username',username).single();
+if(!data)return;other=data;
+$('otherName').innerText='@'+data.username;
+let {data:posts}=await db.from('posts').select('*').eq('user_id',data.id).order('created_at',{ascending:false});
+$('otherPosts').innerHTML='';
+posts.forEach(p=>{$('otherPosts').innerHTML+='<div>'+(p.media_type=='video'?'<video src="'+p.media_url+'" muted></video>':'<img src="'+p.media_url+'">')+'</div>';});
+let f1=await db.from('follows').select('*',{count:'exact',head:true}).eq('following_id',data.id);
+let f2=await db.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',data.id);
+$('otherFollowers').innerText=f1.count||0;$('otherFollowing').innerText=f2.count||0;
+let {data:check}=await db.from('follows').select('*').eq('follower_id',me.id).eq('following_id',data.id);
+$('followBtn').innerText=check.length?'Following':'Follow';
+show('userProfile');
+}
+async function toggleFollow(){
+if($('followBtn').innerText=='Follow'){
+await db.from('follows').insert({follower_id:me.id,following_id:other.id});
+await db.from('notifications').insert({user_id:other.id,username:other.username,text:'@'+myProfile.username+' followed you'});
+$('followBtn').innerText='Following';
+}else{
+await db.from('follows').delete().eq('follower_id',me.id).eq('following_id',other.id);
+$('followBtn').innerText='Follow';
+}
+openProfile(other.username);
+}
+async function openChat(){$('chatName').innerText='@'+other.username;show('chatroom');loadMessages();}
+async function loadMessages(){
+let {data}=await db.from('messages').select('*')
+.or('and(sender_id.eq.'+me.id+',receiver_id.eq.'+other.id+'),and(sender_id.eq.'+other.id+',receiver_id.eq.'+me.id+')')
+.order('created_at');
+$('messages').innerHTML=data.length?'':'<p style="text-align:center;color:#aaa">Start chat with @'+other.username+'</p>';
+data.forEach(m=>{$('messages').innerHTML+='<p class="msg '+(m.sender_id==me.id?'me':'')+'">'+m.text+'</p>';});
+}
+async function sendMessage(){
+let text=$('message').value.trim();if(!text)return;
+await db.from('messages').insert({sender_id:me.id,receiver_id:other.id,
+sender_username:myProfile.username,receiver_username:other.username,text});
+await db.from('notifications').insert({user_id:other.id,username:other.username,text:'@'+myProfile.username+' messaged you 💬'});
+$('message').value='';loadMessages();
+}
+async function sendGift(){
+await db.from('gifts').insert({sender_id:me.id,receiver_id:other.id,
+sender_username:myProfile.username,receiver_username:other.username,gift_name:'Rose',coins:10});
+await db.from('notifications').insert({user_id:other.id,username:other.username,text:'@'+myProfile.username+' sent you 🌹 Rose'});
+alert('Rose gift sent 🌹');
+}
+async function loadNotifications(){
+let {data}=await db.from('notifications').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
+$('notifList').innerHTML=data.length?'':'<p style="text-align:center;color:#aaa">No notifications yet</p>';
+data.forEach(n=>{$('notifList').innerHTML+='<div class="card">🔔 '+n.text+'</div>';});
 }
 async function startCamera(){
-try{
-if(stream)stream.getTracks().forEach(t=>t.stop());
-stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});
-camera.srcObject=stream;liveBadge.style.display='block';startBtn.innerText='🔴 You Are Live';
-}catch(e){alert('Allow camera and microphone permission');}
+try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('camera').srcObject=stream;}
+catch(e){alert('Allow camera permission');}
 }
-async function flipCamera(){facing=facing=='user'?'environment':'user';await startCamera();}
-function toggleMute(){
-if(!stream)return;muted=!muted;
-stream.getAudioTracks().forEach(t=>t.enabled=!muted);
-muteBtn.innerText=muted?'🔇':'🎤';
-}
-function stopCamera(){
-if(stream)stream.getTracks().forEach(t=>t.stop());
-stream=null;camera.srcObject=null;liveBadge.style.display='none';
-startBtn.innerText='🔴 Start Live';show('home');
-}
-show('login');
+function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());show('home');}
+(async()=>{
+let {data}=await db.auth.getSession();
+if(data.session){me=data.session.user;enterApp();}else show('login');
+})();
 </script></body></html>
