@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibez Kingdom</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#000;color:#fff}
+.app{max-width:430px;margin:auto;min-height:100vh;padding:22px 18px 90px;background:radial-gradient(circle at top,#3a2a00,#000 55%)}
+.crown{font-size:54px;text-align:center}
+h1{text-align:center;color:#f5c542;margin:5px 0}
+.tag{text-align:center;color:#ddd;margin-bottom:25px}
+input{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:1px solid #f5c542;background:#111;color:#fff}
+button{width:100%;padding:15px;margin:10px 0;border:0;border-radius:14px;background:#f5c542;color:#000;font-weight:bold;font-size:16px}
+.google{background:#fff}
+.liveRow{display:flex;gap:12px;overflow:auto}
+.live{min-width:82px;text-align:center}
+.live div{width:72px;height:72px;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:30px}
+.card{background:#151515;border:1px solid #333;border-radius:18px;padding:16px;margin:14px 0}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:12px 5px}
+.nav span{text-align:center;font-size:12px}
+.go{color:#f5c542;font-weight:bold}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="login">
+<div class="crown">👑</div>
+<h1>Vibez Kingdom</h1>
+<p class="tag">Go Live. Chat. Get Gifted.</p>
+<button class="google" onclick="enter()">Continue with Google</button>
+<input id="username" placeholder="Username">
+<label>Date of Birth</label>
+<input id="dob" type="date">
+<input type="password" placeholder="Password">
+<button onclick="enter()">Create Account / Login</button>
+</section>
+
+<section id="home" class="hidden">
+<h1>👑 Vibez Kingdom</h1>
+<h3>🔴 Live Now</h3>
+<div class="liveRow">
+<div class="live"><div>👑</div>King<br><small>1.2k</small></div>
+<div class="live"><div>👸</div>Queen<br><small>856</small></div>
+<div class="live"><div>🎤</div>Singer<br><small>2.1k</small></div>
+<div class="live"><div>😂</div>Comedy<br><small>540</small></div>
+</div>
+<div class="card"><h3>🎬 Short Videos</h3><p>Videos go show here.</p><button>❤️ Like</button></div>
+<div class="card"><h3>🎁 Gift Shop</h3><p>🌹 Rose - 10 coins<br>👑 Crown - 500 coins<br>🦁 Lion - 5,000 coins<br>🏰 Castle - 20,000 coins</p></div>
+</section>
+</div>
+
+<nav class="nav">
+<span>🏠<br>Home</span><span>🔴<br>Live</span>
+<span class="go">➕<br>Go Live</span>
+<span>💬<br>Chat</span><span>👤<br>Profile</span>
+</nav>
+
+<script>
+function enter(){
+let dob=document.getElementById('dob').value;
+if(dob){
+let age=(Date.now()-new Date(dob))/(365.25*24*60*60*1000);
+if(age<18){alert('You must be 18+ to go live and receive gifts.');}
+}
+document.getElementById('login').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
