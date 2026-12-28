@@ -5,18 +5,30 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff}
 .app{max-width:430px;margin:auto;min-height:100vh;padding:20px 16px 90px;background:radial-gradient(circle at top,#3a2a00,#000 55%)}
-h1,h2{color:#f5c542;text-align:center}input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #f5c542;background:#111;color:#fff}
+h1,h2{color:#f5c542;text-align:center}
+input{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:1px solid #f5c542;background:#111;color:#fff}
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;background:#f5c542;font-weight:bold}
 .google{background:#fff}.card{background:#151515;border:1px solid #333;border-radius:17px;padding:15px;margin:12px 0}
 .row{display:flex;gap:11px;overflow:auto}.live{min-width:80px;text-align:center;cursor:pointer}
 .circle{width:70px;height:70px;margin:auto;border-radius:50%;border:3px solid #f5c542;background:#222;display:flex;align-items:center;justify-content:center;font-size:29px}
 .video{height:430px;border-radius:20px;background:linear-gradient(#554400,#111);display:flex;align-items:center;justify-content:center;font-size:90px;position:relative;overflow:hidden}
-.video video{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:14px;left:14px;background:red;color:#fff;font-size:14px;padding:6px 10px;border-radius:20px;z-index:2}
+.badge{background:red;color:#fff;font-size:14px;padding:6px 10px;border-radius:20px}
 .gifts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.gifts button{background:#222;color:#fff;border:1px solid #f5c542}
 .msg{background:#222;padding:10px;border-radius:13px;margin:7px 0}.me{background:#f5c542;color:#000;text-align:right}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0d0d0d;border-top:1px solid #f5c542;display:flex;justify-content:space-around;padding:11px 3px;z-index:20}
 .nav span{text-align:center;font-size:12px;cursor:pointer}.gold{color:#f5c542;font-weight:bold}.hidden{display:none}
+
+/* FULL SCREEN LIVE */
+#golive{position:fixed;inset:0;max-width:430px;margin:auto;background:#000;z-index:15}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+.liveTop{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#000a,transparent);z-index:3}
+.host{display:flex;gap:9px;align-items:center;background:#0008;padding:6px 12px 6px 6px;border-radius:30px}
+.host .circle{width:42px;height:42px;font-size:20px}
+.sideBtns{position:absolute;right:14px;top:110px;display:flex;flex-direction:column;gap:16px;z-index:3;text-align:center;font-size:12px}
+.sideBtns div{width:52px;height:52px;border-radius:50%;background:#0009;border:1px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.liveBottom{position:absolute;left:0;right:0;bottom:72px;padding:14px;background:linear-gradient(transparent,#000d);z-index:3}
+.liveComments p{background:#0008;padding:7px 10px;border-radius:14px;margin:6px 0;width:fit-content;max-width:85%}
+.liveBottom input{background:#0009}
 </style></head><body>
 <div class="app">
 
@@ -42,10 +54,9 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 
 <section id="live" class="hidden">
 <h2>🔴 King is Live</h2>
-<div class="video">👑<span class="badge">LIVE • 1.2k watching</span></div>
-<div id="comments"><p class="msg">Queen: Hello King 👋</p><p class="msg">Singer: Nice vibez 🔥</p></div>
-<input id="comment" placeholder="Write comment...">
-<button onclick="sendComment()">Send Comment</button>
+<div class="video">👑<span class="badge" style="position:absolute;top:14px;left:14px">LIVE • 1.2k</span></div>
+<div id="comments"><p class="msg">Queen: Hello King 👋</p></div>
+<input id="comment" placeholder="Write comment..."><button onclick="sendComment()">Send Comment</button>
 <h3>🎁 Send Gift</h3>
 <div class="gifts">
 <button onclick="gift('🌹 Rose')">🌹 Rose<br>10 coins</button>
@@ -53,18 +64,6 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 <button onclick="gift('🦁 Lion')">🦁 Lion<br>5,000 coins</button>
 <button onclick="gift('🏰 Castle')">🏰 Castle<br>20,000 coins</button>
 </div></section>
-
-<section id="golive" class="hidden">
-<h2>➕ Go Live</h2>
-<div class="video">
-<span class="badge" id="liveBadge" style="display:none">🔴 LIVE</span>
-<video id="camera" autoplay playsinline muted></video>
-</div>
-<input id="liveTitle" placeholder="Live title, example: Gist with me">
-<button onclick="startCamera()">🔴 Start Live</button>
-<button onclick="stopCamera()" style="background:#fff">⏹ End Live</button>
-<p>Only 18+ fit go live and receive gifts.</p>
-</section>
 
 <section id="chat" class="hidden">
 <h2>💬 Chat</h2>
@@ -75,17 +74,41 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 <section id="chatroom" class="hidden">
 <h2>👸 Queen</h2>
 <div id="messages"><p class="msg">Hello 👋</p><p class="msg me">Hi Queen 👑</p></div>
-<input id="message" placeholder="Type message...">
-<button onclick="sendMessage()">Send</button>
+<input id="message" placeholder="Type message..."><button onclick="sendMessage()">Send</button>
 </section>
 
 <section id="profile" class="hidden">
-<div class="circle" style="width:95px;height:95px;font-size:45px">👑</div>
-<h2>@yourusername</h2>
+<div class="circle" style="width:95px;height:95px;font-size:45px">👑</div><h2>@yourusername</h2>
 <div class="card">👥 Followers: <b>0</b><br>🪙 Coins: <b>1000</b><br>💰 Earnings: <b>₦0</b></div>
 <button>Buy Coins</button><button>Withdraw Earnings</button>
 </section>
 </div>
+
+<!-- FULL SCREEN GO LIVE -->
+<section id="golive" class="hidden">
+<video id="camera" autoplay playsinline muted></video>
+<div class="liveTop">
+<div class="host"><div class="circle">👑</div><div><b>@yourusername</b><br><small>0 viewers</small></div></div>
+<span class="badge" id="liveBadge" style="display:none">🔴 LIVE</span>
+</div>
+
+<div class="sideBtns">
+<div onclick="flipCamera()">🔄</div><span>Flip</span>
+<div onclick="toggleMute()" id="muteBtn">🎤</div><span>Mute</span>
+<div onclick="alert('Beauty filter dey come ✨')">✨</div><span>Beauty</span>
+<div onclick="alert('Gift shop 🎁')">🎁</div><span>Gift</span>
+</div>
+
+<div class="liveBottom">
+<div class="liveComments">
+<p>👑 Welcome to Vibez Kingdom</p>
+<p>👸 Queen joined</p>
+</div>
+<input id="liveTitle" placeholder="Live title: Gist with me...">
+<button id="startBtn" onclick="startCamera()">🔴 Start Live</button>
+<button onclick="stopCamera()" style="background:#fff">⏹ End Live</button>
+</div>
+</section>
 
 <nav class="nav">
 <span onclick="show('home')">🏠<br>Home</span>
@@ -96,37 +119,40 @@ button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:13px;backgrou
 </nav>
 
 <script>
-let stream=null;
+let stream=null,facing='user',muted=false;
 function show(id){
 ['login','home','live','golive','chat','chatroom','profile'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);
+if(id=='golive'&&!stream)startCamera();
 }
-function sendComment(){
-let v=document.getElementById('comment').value;if(!v)return;
-document.getElementById('comments').innerHTML+='<p class="msg">You: '+v+'</p>';
-document.getElementById('comment').value='';
-}
-function gift(g){
-document.getElementById('comments').innerHTML+='<p class="msg">🎁 You sent '+g+'</p>';
-alert('You sent '+g);
-}
-function sendMessage(){
-let v=document.getElementById('message').value;if(!v)return;
-document.getElementById('messages').innerHTML+='<p class="msg me">'+v+'</p>';
-document.getElementById('message').value='';
-}
+function sendComment(){let v=comment.value;if(!v)return;comments.innerHTML+='<p class="msg">You: '+v+'</p>';comment.value='';}
+function gift(g){comments.innerHTML+='<p class="msg">🎁 You sent '+g+'</p>';alert('You sent '+g);}
+function sendMessage(){let v=message.value;if(!v)return;messages.innerHTML+='<p class="msg me">'+v+'</p>';message.value='';}
+
 async function startCamera(){
 try{
-stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
-document.getElementById('camera').srcObject=stream;
-document.getElementById('liveBadge').style.display='block';
-alert('You are LIVE preview 🔴');
+if(stream)stream.getTracks().forEach(t=>t.stop());
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});
+camera.srcObject=stream;
+liveBadge.style.display='block';
+startBtn.innerText='🔴 You Are Live';
 }catch(e){alert('Allow camera and microphone permission');}
 }
+async function flipCamera(){
+facing=facing=='user'?'environment':'user';
+await startCamera();
+}
+function toggleMute(){
+if(!stream)return;
+muted=!muted;
+stream.getAudioTracks().forEach(t=>t.enabled=!muted);
+muteBtn.innerText=muted?'🔇':'🎤';
+}
 function stopCamera(){
-if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
-document.getElementById('camera').srcObject=null;
-document.getElementById('liveBadge').style.display='none';
-alert('Live ended');
+if(stream)stream.getTracks().forEach(t=>t.stop());
+stream=null;camera.srcObject=null;
+liveBadge.style.display='none';
+startBtn.innerText='🔴 Start Live';
+show('home');
 }
 </script></body></html>
