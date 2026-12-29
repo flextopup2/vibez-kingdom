@@ -1,0 +1,8 @@
+{
+  "name": "Vibez Kingdom",
+  "description": "Go Live. Chat. Get Gifted.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
